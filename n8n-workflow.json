@@ -1,0 +1,79 @@
+{
+  "name": "Meeting Transcript Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "transcript-processing",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "webhookId": "transcript-processing"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + $json.body.geminiApiKey }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { contents: [{ parts: [{ text: 'Analyze the following transcript and extract Tasks, Decisions, Risks, and Participants. Output STRICT JSON matching the schema.\\nTranscript: ' + $json.body.transcript + '\\nCustom Instructions: ' + ($json.body.aiInstruction || 'None') }] }], generationConfig: { response_mime_type: 'application/json', response_schema: { type: 'OBJECT', properties: { tasks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, description: { type: 'STRING' }, status: { type: 'STRING' }, priority: { type: 'STRING' } }, required: ['title', 'status', 'priority'] } }, decisions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, description: { type: 'STRING' }, rationale: { type: 'STRING' }, status: { type: 'STRING' } }, required: ['title', 'status'] } }, risks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, description: { type: 'STRING' }, severity: { type: 'STRING' }, status: { type: 'STRING' } }, required: ['title', 'severity', 'status'] } }, participants: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, role: { type: 'STRING' }, expertise: { type: 'ARRAY', items: { type: 'STRING' } }, responsibilities: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['name', 'role', 'expertise', 'responsibilities'] } } } } } } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "id": "2",
+      "name": "Gemini API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/webhooks/n8n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  meetingId: $('Webhook').item.json.body.meetingId,\n  roomId: $('Webhook').item.json.body.roomId,\n  tasks: JSON.parse($json.candidates[0].content.parts[0].text).tasks || [],\n  decisions: JSON.parse($json.candidates[0].content.parts[0].text).decisions || [],\n  risks: JSON.parse($json.candidates[0].content.parts[0].text).risks || [],\n  participants: JSON.parse($json.candidates[0].content.parts[0].text).participants || []\n} }}",
+        "options": {}
+      },
+      "id": "3",
+      "name": "Next.js Callback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Gemini API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini API": {
+      "main": [
+        [
+          {
+            "node": "Next.js Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
