@@ -1,6 +1,6 @@
-# MeetHack
+# Clio
 
-MeetHack is an AI-powered meeting memory workspace for teams. It turns meeting transcripts into structured summaries, decisions, action items, risks, and searchable organizational context so teams can stop losing important discussion after every call.
+Clio is an AI-powered meeting memory workspace for teams. It turns meeting transcripts into structured summaries, decisions, action items, risks, and searchable organizational context so teams can stop losing important discussion after every call.
 
 The product is built for hackathon teams, startups, product squads, and remote organizations that need a reliable way to remember what was decided, who owns the next step, and why a decision was made.
 
@@ -14,11 +14,11 @@ Teams spend hours in meetings, but the value of those meetings often disappears 
 - New members struggle to understand project history.
 - Basic AI summaries help in the moment, but they do not create long-term team memory.
 
-MeetHack solves this by making meeting knowledge structured, searchable, and reusable.
+Clio solves this by making meeting knowledge structured, searchable, and reusable.
 
 ## Solution
 
-MeetHack captures meeting context and turns it into a durable memory layer for an organization.
+Clio captures meeting context and turns it into a durable memory layer for an organization.
 
 Core capabilities:
 
@@ -54,7 +54,7 @@ Example questions:
 
 ## Architecture
 
-MeetHack uses a modular architecture built around Next.js, Supabase, AI processing, and async workflow automation.
+Clio uses a modular architecture built around Next.js, Supabase, AI processing, and async workflow automation.
 
 ```mermaid
 flowchart LR
@@ -106,7 +106,7 @@ Integrations:
 
 ## Key Differentiator
 
-Most meeting tools stop at transcription or one-time summaries. MeetHack focuses on meeting memory:
+Most meeting tools stop at transcription or one-time summaries. Clio focuses on meeting memory:
 
 - Searchable knowledge across many meetings
 - Structured decisions and tasks
@@ -114,11 +114,11 @@ Most meeting tools stop at transcription or one-time summaries. MeetHack focuses
 - Organization-level isolation
 - Retrieval-augmented answers grounded in past meeting data
 
-This makes MeetHack useful before, during, and after meetings.
+This makes Clio useful before, during, and after meetings.
 
 ## Scalability Approach
 
-MeetHack is designed to scale through:
+Clio is designed to scale through:
 
 - Async transcript processing
 - Cached summaries and embeddings
@@ -181,7 +181,7 @@ supabase/migrations
 
 The database includes support for organizations, rooms, meetings, transcripts, tasks, decisions, risks, integrations, and vector search.
 
-## Hackathon Demo Path
+## Demo Path
 
 Recommended demo sequence:
 
@@ -190,17 +190,3 @@ Recommended demo sequence:
 3. Show meeting summaries, decisions, tasks, and risks.
 4. Ask the assistant a question using previous meeting context.
 5. Show how this helps prepare for the next meeting.
-
-## Project Status
-
-MeetHack is a functional hackathon MVP focused on clarity, feasibility, and a strong end-to-end workflow:
-
-- Meeting workspace is implemented.
-- AI memory flow is implemented.
-- Supabase-backed persistence is implemented.
-- Search and assistant experience are implemented.
-- Integrations are structured for real deployment.
-
-## License
-
-This repository is currently intended for Team 99 hackathon submission and project demonstration.
